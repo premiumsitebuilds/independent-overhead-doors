@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Independent Overhead Doors - Garage Door Repair & Installation | Arlington TX</title>
+    <meta name="description" content="Professional garage door repair and installation services in Arlington and Dallas, TX. 24/7 emergency service, spring replacement, and openers.">
+    <meta name="keywords" content="garage door repair, garage door installation, spring replacement, door openers, Arlington TX, Dallas TX">
+    <meta name="author" content="Independent Overhead Doors">
+    <meta name="theme-color" content="#2d2d2d">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #2d2d2d;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: #1a1a1a;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(255, 107, 53, 0.2);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            color: #ff6b35;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .phone-header {
+            font-size: 1.1rem;
+            color: #ff6b35;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .phone-header:hover {
+            color: #fff;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #ff6b35;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ff6b35;
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .cta-button:hover {
+            background-color: #ff8555;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 2rem;
+        }
+
+        section h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.8rem;
+            color: #ff6b35;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: #3a3a3a;
+            padding: 2.5rem;
+            border-left: 4px solid #ff6b35;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            background-color: #454545;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        .service-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            color: #d0d0d0;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .why-choose-section {
+            background-color: #1a1a1a;
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 2rem;
+            background-color: #3a3a3a;
+            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .why-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .why-item h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            color: #ff6b35;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .why-item p {
+            color: #d0d0d0;
+            font-size: 0.95rem;
+        }
+
+        .how-works-section {
+            background-color: #2d2d2d;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .step {
+            background-color: #3a3a3a;
+            padding: 2rem;
+            border-top: 3px solid #ff6b35;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background-color: #ff6b35;
+            color: #2d2d2d;
+            border-radius: 50%;
+            line-height: 50px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .step h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            color: #ff6b35;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .step p {
+            color: #d0d0d0;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .reviews-section {
+            background-color: #1a1a1a;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background-color: #3a3a3a;
+            padding: 2rem;
+            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .review-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stars {
+            color: #ff6b35;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            color: #d0d0d0;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .reviewer-name {
+            font-family: 'Bebas Neue', sans-serif;
+            color: #ff6b35;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-section {
+            background-color: #2d2d2d;
+        }
+
+        .contact-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #3a3a3a;
+            padding: 3rem;
+            border-left: 4px solid #ff6b35;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #ffffff;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #555555;
+            background-color: #2d2d2d;
+            color: #ffffff;
+            font-family: 'Roboto', sans-serif;
+            border-radius: 3px;
+            transition: border-color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ff6b35;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #ff6b35;
+            color: #ffffff;
+            border: none;
+            border-radius: 3px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .submit-button:hover {
+            background-color: #ff8555;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #4caf50;
+            color: #ffffff;
+            padding: 1rem;
+            border-radius: 3px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            padding: 3rem 2rem;
+            border-top: 1px solid #ff6b35;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            color: #ff6b35;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #d0d0d0;
+            font-size: 0.9rem;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555555;
+            color: #888888;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .why-choose-grid,
+            .steps-container,
+            .reviews-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .contact-wrapper {
+                padding: 2rem;
+            }
+
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .phone-header {
+                font-size: 1rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 4rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            section h2 {
+                font-size: 1.6rem;
+                margin-bottom: 2rem;
+            }
+
+            .service-card,
+            .why-item,
+            .step,
+            .review-card {
+                padding: 1.5rem;
+            }
+
+            .contact-wrapper {
+                padding: 1.5rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Independent Overhead Doors",
+        "image": "https://via.placeholder.com/1200x630?text=Independent+Overhead+Doors",
+        "description": "Professional garage door repair and installation services in Arlington and Dallas, TX. 24/7 emergency service available.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Arlington",
+            "addressRegion": "TX",
+            "postalCode": "76010",
+            "addressCountry": "US"
+        },
+        "telephone": "(817) 680-5169",
+        "url": "https://independentoverheaddoors.com",
+        "areaServed": {
+            "@type": "City",
+            "name": ["Arlington", "Dallas"]
+        },
+        "priceRange": "$$",
+        "serviceType": ["Garage Door Repair", "Garage Door Installation", "Spring Replacement", "Door Opener Installation", "Maintenance"],
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "06:00",
+            "closes": "22:00"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "bestRating": "5",
+            "worstRating": "1",
+            "ratingCount": "47"
+        }
+    }
+    </script>
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Overhead Doors</div>
+            <a href="tel:+18176805169" class="phone-header">(817) 680-5169</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Expert Garage Door Solutions</h1>
+            <p>Professional repair, installation, and maintenance for residential and commercial properties</p>
+            <a href="#contact" class="cta-button">Get Free Quote Today</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Door Repair</h3>
+                    <p>Fast, reliable repair service for broken springs, cables, rollers, and panels. Same-day emergency service available 24/7.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Installation</h3>
+                    <p>Professional installation of new residential and commercial garage doors. Expert fitting and calibration guaranteed.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Spring Replacement</h3>
+                    <p>Specialized torsion and extension spring replacement. Safety-tested and installed with precision for optimal performance.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Door Openers</h3>
+                    <p>Installation and repair of automatic garage door openers. Quiet, reliable systems with backup battery options.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Maintenance</h3>
+                    <p>Preventative maintenance programs to extend door life. Lubrication, inspection, and adjustment services available.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Emergency Service</h3>
+                    <p>24/7 emergency repairs for broken doors and openers. Professional technicians available around the clock.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose" class="why-choose-section">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <div class="why-choose-grid">
+                <div class="why-item">
+                    <h3>20+ Years Experience</h3>
+                    <p>Trusted by thousands of homeowners and businesses across Arlington and Dallas for reliable, professional service.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Licensed & Insured</h3>
+                    <p>Fully licensed and insured technicians ensure your property is protected and work is guaranteed.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Same-Day Service</h3>
+                    <p>Emergency repairs handled same day. Quick response times and efficient solutions to get you back in action.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Competitive Pricing</h3>
+                    <p>Transparent pricing with no hidden fees. Free quotes and financing options available for larger jobs.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Quality Guarantee</h3>
+                    <p>All work is backed by comprehensive warranty. Your satisfaction is our top priority.</p>
+                </div>
+                <div class="why-item">
+                    <h3>Expert Team</h3>
+                    <p>Factory-trained technicians using industry-leading tools and equipment for superior results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-works-section">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Call Us</h3>
+                    <p>Contact us at (817) 680-5169 or fill out our online form to schedule service.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Assessment</h3>
+                    <p>Our technician will inspect your door and identify the issue with transparent communication.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Estimate</h3>
+                    <p>Receive a detailed, competitive estimate with no pressure. All costs are clearly outlined.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Resolution</h3>
+                    <p>Professional repair or installation completed efficiently. Test and warranty discussion included.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <h2>Customer Reviews</h2>
+            <div class="reviews-container">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Outstanding service! Fixed our broken garage door spring in under an hour. The technician was professional, courteous, and the price was fair. Highly recommend!"</p>
+                    <p class="reviewer-name">Sarah Mitchell</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Best decision choosing Independent Overhead Doors. They installed our new door with perfect alignment. Been working smoothly for a year now. Great warranty support too."</p>
+                    <p class="reviewer-name">James Rodriguez</p>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Called for emergency repair on a Sunday. They arrived within 2 hours! The technician fixed the issue professionally. Worth every penny for the peace of mind and quality work."</p>
+                    <p class="reviewer-name">Michelle Chen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get Your Free Quote</h2>
+            <div class="contact-wrapper">
+                <div class="success-message" id="successMessage">
+                    Thank you! We'll contact you soon with your free quote.
+                </div>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service Needed</label>
+                        <input type="text" id="service" name="service" placeholder="e.g., Spring Replacement, Installation, Repair" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Additional Details</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Request Free Quote</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Phone: <a href="tel:+18176805169">(817) 680-5169</a></p>
+                <p>Available 24/7 for emergency service</p>
+            </div>
+            <div class="footer-section">
+                <h3>Service Areas</h3>
+                <p><a href="#services">Arlington, TX</a></p>
+                <p><a href="#services">Dallas, TX</a></p>
+                <p><a href="#services">Surrounding Areas</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="#services">Services</a></p>
+                <p><a href="#why-choose">Why Choose Us</a></p>
+                <p><a href="#contact">Contact</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Independent Overhead Doors. All rights reserved. Licensed and Insured.</p>
+        </div>
+    </footer>
+
+    <script>
+        /*
+        Intersection Observer for fade-in animations on scroll
+        */
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        /*
+        Observe all service cards, why items, steps, and review cards
+        */
+        document.querySelectorAll('.service-card, .why-item, .step, .review-card').forEach(function(el) {
+            observer.observe(el);
+        });
+
+        /*
+        Form submission handler
+        */
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            /*
+            Collect form data
+            */
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                service: document.getElementById('service').value,
+                message: document.getElementById('message').value
+            };
+
+            /*
+            Simulate form submission - in production, this would send to a backend service
+            */
+            console.log('Form submitted:', formData);
+
+            /*
+            Show success message
+            */
+            successMessage.classList.add('show');
+
+            /*
+            Reset form
+            */
+            contactForm.reset();
+
+            /*
+            Hide success message after 5 seconds
+            */
+            setTimeout(function() {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+
+        /*
+        Smooth scroll anchor links
+        */
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
